@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perjalanan Makananku</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        <!-- Image Map Container -->
+        <div class="image-wrapper">
+            <img src="Gemini_Generated_Image_80gykk80gykk80gy.png" alt="Sistem Pencernaan Manusia" class="main-image" id="main-image">
+            
+            <!-- Clickable Points -->
+            <!-- Note: top and left percentages are estimates based on standard anatomy layout -->
+            <button class="interactive-point" id="btn-A" data-target="modal-A" style="top: 32%; left: 9%;">A</button>
+            <button class="interactive-point" id="btn-B" data-target="modal-B" style="top: 36%; left: 81%;">B</button>
+            <button class="interactive-point" id="btn-C" data-target="modal-C" style="top: 55%; left: 84%;">C</button>
+            <button class="interactive-point" id="btn-D" data-target="modal-D" style="top: 76%; left: 9%;">D</button>
+            <button class="interactive-point" id="btn-E" data-target="modal-E" style="top: 74%; left: 86%;">E</button>
+            <button class="interactive-point" id="btn-F" data-target="modal-F" style="top: 95%; left: 84%;">F</button>
+        </div>
+
+        <!-- Modals for each organ -->
+        <!-- Modal A: Mulut -->
+        <div class="modal-overlay" id="modal-A">
+            <div class="modal-content">
+                <div class="modal-header header-A">
+                    <h2>A. Mulut</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Perjalanan makananmu dimulai di sini! Di dalam mulut, makanan dikunyah oleh gigi agar menjadi potongan-potongan kecil. Air liur juga membantu melunakkan makanan sehingga mudah ditelan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal B: Kerongkongan -->
+        <div class="modal-overlay" id="modal-B">
+            <div class="modal-content">
+                <div class="modal-header header-B">
+                    <h2>B. Kerongkongan</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Setelah ditelan, makanan masuk ke lorong panjang yang disebut kerongkongan. Otot-otot di sini bergerak meremas-remas untuk mendorong makanan turun ke lambung. Gerakan ini disebut gerak peristaltik!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal C: Lambung -->
+        <div class="modal-overlay" id="modal-C">
+            <div class="modal-content">
+                <div class="modal-header header-C">
+                    <h2>C. Lambung</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Selamat datang di lambung! Di sini, makanan diaduk dan dicampur dengan asam serta cairan khusus (enzim) hingga berubah menjadi bentuk seperti bubur halus. Proses ini membunuh kuman yang mungkin ikut masuk bersama makanan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal D: Usus Halus -->
+        <div class="modal-overlay" id="modal-D">
+            <div class="modal-content">
+                <div class="modal-header header-D">
+                    <h2>D. Usus Halus</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Ini adalah lorong terpanjang dalam sistem pencernaan! Di usus halus, sari-sari makanan dan nutrisi penting diserap dan dimasukkan ke dalam darah untuk diedarkan ke seluruh tubuhmu sebagai energi.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal E: Usus Besar -->
+        <div class="modal-overlay" id="modal-E">
+            <div class="modal-content">
+                <div class="modal-header header-E">
+                    <h2>E. Usus Besar</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Sisa makanan yang tidak bisa diserap oleh usus halus akan masuk ke usus besar. Di sini, air dari sisa makanan diserap kembali ke tubuh, sehingga sisa makanan menjadi lebih padat dan siap dibuang.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal F: Anus -->
+        <div class="modal-overlay" id="modal-F">
+            <div class="modal-content">
+                <div class="modal-header header-F">
+                    <h2>F. Anus</h2>
+                    <button class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Ini adalah pemberhentian terakhir! Sisa makanan yang sudah padat (kotoran atau tinja) akan dikeluarkan dari tubuh melalui anus saat kamu pergi ke toilet.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

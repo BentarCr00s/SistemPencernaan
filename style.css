@@ -1,0 +1,210 @@
+:root {
+    --color-bg: #fffcf8;
+    --color-text: #4a4a4a;
+    
+    /* Colors derived from the image labels */
+    --color-a: #e9736c; /* Mulut */
+    --color-b: #ea8a56; /* Kerongkongan */
+    --color-c: #c35c5c; /* Lambung */
+    --color-d: #f0ac68; /* Usus Halus */
+    --color-e: #809668; /* Usus Besar */
+    --color-f: #ba8eb0; /* Anus */
+
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --shadow-glow: 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.app-container {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+/* Image Wrapper */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.main-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Interactive Points (Buttons) */
+.interactive-point {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 3px solid white;
+    background-color: rgba(255, 255, 255, 0.8);
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.interactive-point:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    box-shadow: var(--shadow-glow);
+    z-index: 10;
+    animation: none;
+}
+
+@keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.2); }
+    70% { transform: translate(-50%, -50%) scale(1.05); box-shadow: 0 0 0 15px rgba(0, 0, 0, 0); }
+    100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
+}
+
+/* Individual Button Colors */
+#btn-A { background-color: var(--color-a); color: white; }
+#btn-B { background-color: var(--color-b); color: white; }
+#btn-C { background-color: var(--color-c); color: white; }
+#btn-D { background-color: var(--color-d); color: white; }
+#btn-E { background-color: var(--color-e); color: white; }
+#btn-F { background-color: var(--color-f); color: white; }
+
+#btn-A:hover { background-color: white; color: var(--color-a); border-color: var(--color-a); }
+#btn-B:hover { background-color: white; color: var(--color-b); border-color: var(--color-b); }
+#btn-C:hover { background-color: white; color: var(--color-c); border-color: var(--color-c); }
+#btn-D:hover { background-color: white; color: var(--color-d); border-color: var(--color-d); }
+#btn-E:hover { background-color: white; color: var(--color-e); border-color: var(--color-e); }
+#btn-F:hover { background-color: white; color: var(--color-f); border-color: var(--color-f); }
+
+/* Modals */
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 252, 248, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 100;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    transform: translateY(20px) scale(0.95);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.modal-overlay.active .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.modal-header {
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.modal-header h2 {
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.close-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    font-size: 28px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.modal-body {
+    padding: 25px;
+    font-size: 18px;
+    line-height: 1.6;
+    color: #4a4a4a;
+    background: #ffffff;
+}
+
+/* Modal Header Colors */
+.header-A { background-color: var(--color-a); }
+.header-B { background-color: var(--color-b); }
+.header-C { background-color: var(--color-c); }
+.header-D { background-color: var(--color-d); }
+.header-E { background-color: var(--color-e); }
+.header-F { background-color: var(--color-f); }
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .interactive-point {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+    .modal-content {
+        width: 85%;
+    }
+    .modal-body {
+        font-size: 16px;
+    }
+}
